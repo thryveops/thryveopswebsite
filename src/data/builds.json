@@ -1,0 +1,610 @@
+[
+ {
+  "slug": "mentalgame",
+  "group": "featured",
+  "name": "Mental Game",
+  "kind": "Music & Wellness",
+  "place": "Evan J",
+  "blurb": "Music meets mental health — a brand built around artistic identity."
+ },
+ {
+  "slug": "big-league-barbershop",
+  "group": "featured",
+  "name": "Big League Barbershop",
+  "kind": "Barbershop",
+  "place": "Downtown Tampa, FL",
+  "blurb": "Precision cuts — custom Square booking flow, team profiles and gallery."
+ },
+ {
+  "slug": "la-perla-barbershop",
+  "group": "barbershops",
+  "name": "La Perla Barbershop",
+  "kind": "Barbershop",
+  "place": "North Tampa, FL",
+  "blurb": "Neighborhood shop with a loyal, chair-by-chair following."
+ },
+ {
+  "slug": "kingly-cutz-barbershop",
+  "group": "barbershops",
+  "name": "Kingly Cutz",
+  "kind": "Barbershop",
+  "place": "Tampa, FL",
+  "blurb": "Precision fades and signature beard work."
+ },
+ {
+  "slug": "tonikon-barbershop",
+  "group": "barbershops",
+  "name": "Tonikon Barbershop",
+  "kind": "Barbershop",
+  "place": "Tampa, FL",
+  "blurb": "Modern cuts with a clean booking flow."
+ },
+ {
+  "slug": "the-fade-factory",
+  "group": "barbershops",
+  "name": "The Fade Factory",
+  "kind": "Grooming",
+  "place": "Tampa, FL",
+  "blurb": "Gentlemen's grooming — cuts, shaves, memberships."
+ },
+ {
+  "slug": "cigar-city-barbershop",
+  "group": "barbershops",
+  "name": "Cigar City Barbershop",
+  "kind": "Barbershop",
+  "place": "Tampa, FL",
+  "blurb": "Speakeasy barbers on N Florida Ave."
+ },
+ {
+  "slug": "razorz-edge-barbershop",
+  "group": "barbershops",
+  "name": "Razorz Edge",
+  "kind": "Barbershop",
+  "place": "Tampa, FL",
+  "blurb": "Straight-razor detail work, walk-ins welcome."
+ },
+ {
+  "slug": "elias-barbershop-7k",
+  "group": "barbershops",
+  "name": "Elías Barbershop 7k",
+  "kind": "Barbershop",
+  "place": "Sarasota, FL",
+  "blurb": "Bilingual shop built around a loyal regular base."
+ },
+ {
+  "slug": "district-barbers-tampa",
+  "group": "barbershops",
+  "name": "District Barbers",
+  "kind": "Barbershop",
+  "place": "Hyde Park, FL",
+  "blurb": "Hyde Park's premier barbershop."
+ },
+ {
+  "slug": "house-of-barbers",
+  "group": "barbershops",
+  "name": "House of Barbers",
+  "kind": "Barbershop",
+  "place": "Columbia, MD",
+  "blurb": "Centre Park's premier barbershop."
+ },
+ {
+  "slug": "pro-clips-barber-shop",
+  "group": "barbershops",
+  "name": "Pro Clips",
+  "kind": "Barbershop",
+  "place": "Columbia, MD",
+  "blurb": "Twenty years on Snowden River Pkwy."
+ },
+ {
+  "slug": "warrens-barber-shop",
+  "group": "barbershops",
+  "name": "Warren's Barber Shop",
+  "kind": "Barbershop",
+  "place": "Columbia, MD",
+  "blurb": "Columbia's first Black-owned barbershop."
+ },
+ {
+  "slug": "familiar-faces-barber-shop",
+  "group": "barbershops",
+  "name": "Familiar Faces",
+  "kind": "Barbershop",
+  "place": "Columbia, MD",
+  "blurb": "Columbia's neighborhood shop."
+ },
+ {
+  "slug": "little-tina-cafe",
+  "group": "cafés",
+  "name": "Little Tina Café",
+  "kind": "Café",
+  "place": "Downtown Tampa",
+  "blurb": "Specialty coffee, craft cocktails & Tulum-inspired bites."
+ },
+ {
+  "slug": "hotwax",
+  "group": "cafés",
+  "name": "HotWax",
+  "kind": "Coffee & Taps",
+  "place": "Ybor City, FL",
+  "blurb": "Coffee, kava and live music under one roof."
+ },
+ {
+  "slug": "fresco-gelato-and-coffee",
+  "group": "cafés",
+  "name": "Fresco Gelato",
+  "kind": "Gelato & Coffee",
+  "place": "Sarasota, FL",
+  "blurb": "Handmade gelato and espresso on Main Street."
+ },
+ {
+  "slug": "sea-maids-creamery",
+  "group": "cafés",
+  "name": "Sea Maid's Creamery",
+  "kind": "Creamery",
+  "place": "Seminole Heights, FL",
+  "blurb": "Small-batch ice cream with a seaside identity."
+ },
+ {
+  "slug": "k-dessert-cafe",
+  "group": "cafés",
+  "name": "K Dessert Cafe",
+  "kind": "Dessert Café",
+  "place": "Maryland",
+  "blurb": "Late-night desserts and specialty drinks."
+ },
+ {
+  "slug": "georgia-grace-cafe",
+  "group": "cafés",
+  "name": "Georgia Grace Cafe",
+  "kind": "Brunch",
+  "place": "Ellicott City, MD",
+  "blurb": "Mediterranean brunch on historic Main Street."
+ },
+ {
+  "slug": "cafe-ez",
+  "group": "cafés",
+  "name": "Cafe EZ",
+  "kind": "Brunch",
+  "place": "Ellicott City, MD",
+  "blurb": "Korean-American brunch across two locations."
+ },
+ {
+  "slug": "cafe-columbia",
+  "group": "cafés",
+  "name": "Cafe Columbia",
+  "kind": "Crêperie",
+  "place": "Columbia, MD",
+  "blurb": "Sweet and savory crepes in Town Center."
+ },
+ {
+  "slug": "bon-appetit",
+  "group": "cafés",
+  "name": "Bon Appetit Bakery",
+  "kind": "Bakery & Café",
+  "place": "Ellicott City, MD",
+  "blurb": "Korean-American specialty bakery."
+ },
+ {
+  "slug": "touche-touchet",
+  "group": "cafés",
+  "name": "Touché Touchet",
+  "kind": "Bakery & Café",
+  "place": "Elkridge, MD",
+  "blurb": "Real New Orleans beignets, owner-operated."
+ },
+ {
+  "slug": "elevationcoffee",
+  "group": "cafés",
+  "name": "Elevation Coffee",
+  "kind": "Coffee & Wine",
+  "place": "Ybor City, FL",
+  "blurb": "Specialty coffee and a natural wine bar."
+ },
+ {
+  "slug": "retrohouse",
+  "group": "cafés",
+  "name": "Retro House",
+  "kind": "Coffee & Dim Sum",
+  "place": "Ybor City, FL",
+  "blurb": "Hong Kong-style coffee and dim sum."
+ },
+ {
+  "slug": "thegoods",
+  "group": "cafés",
+  "name": "The Goods",
+  "kind": "Coffee & Gifts",
+  "place": "Seminole Heights, FL",
+  "blurb": "Coffee bar and curated gift shop."
+ },
+ {
+  "slug": "abellas-cuban-restaurant",
+  "group": "restaurants",
+  "name": "Abella's Cuban",
+  "kind": "Restaurant",
+  "place": "Tampa, FL",
+  "blurb": "Family Cuban kitchen — menu, hours and ordering."
+ },
+ {
+  "slug": "bello-bar-kitchen",
+  "group": "restaurants",
+  "name": "Bello Bar + Kitchen",
+  "kind": "Bar & Kitchen",
+  "place": "Downtown Tampa",
+  "blurb": "Elevated bar food and a room worth photographing."
+ },
+ {
+  "slug": "laterrazza",
+  "group": "restaurants",
+  "name": "La Terrazza",
+  "kind": "Fine Dining",
+  "place": "Ybor City, FL",
+  "blurb": "Northern Italian fine dining with reservations."
+ },
+ {
+  "slug": "jamesjoyce",
+  "group": "restaurants",
+  "name": "James Joyce Irish Pub",
+  "kind": "Pub",
+  "place": "Ybor City, FL",
+  "blurb": "Ybor's pub since 2002 — events and live music."
+ },
+ {
+  "slug": "klobys-bbq",
+  "group": "restaurants",
+  "name": "Kloby's Smokehouse",
+  "kind": "BBQ & Whiskey",
+  "place": "Maryland",
+  "blurb": "Slow-smoked BBQ and a world-class whiskey list."
+ },
+ {
+  "slug": "trolley-stop",
+  "group": "restaurants",
+  "name": "The Trolley Stop",
+  "kind": "Gastropub",
+  "place": "Ellicott City, MD",
+  "blurb": "Historic Oella restaurant and full bar."
+ },
+ {
+  "slug": "salrosa",
+  "group": "restaurants",
+  "name": "Sal Rosa",
+  "kind": "Latin Kitchen",
+  "place": "Downtown Tampa",
+  "blurb": "Caribbean-Latin kitchen and bar."
+ },
+ {
+  "slug": "coasis",
+  "group": "restaurants",
+  "name": "Coasis",
+  "kind": "Restaurant & Bar",
+  "place": "Tampa Heights, FL",
+  "blurb": "Soul, steak and R&B."
+ },
+ {
+  "slug": "frontporch",
+  "group": "restaurants",
+  "name": "Front Porch & Bart’s",
+  "kind": "Restaurant",
+  "place": "Seminole Heights, FL",
+  "blurb": "Seminole Heights staple since 2002."
+ },
+ {
+  "slug": "momo-hub",
+  "group": "restaurants",
+  "name": "MoMo Hub",
+  "kind": "Nepali",
+  "place": "Clarksville, MD",
+  "blurb": "Authentic Nepali dumplings, halal and vegan options."
+ },
+ {
+  "slug": "jumak",
+  "group": "restaurants",
+  "name": "JUMAK Café & Bistro",
+  "kind": "Fusion",
+  "place": "Ellicott City, MD",
+  "blurb": "Korean × Japanese fusion and late-night bar."
+ },
+ {
+  "slug": "ananda",
+  "group": "restaurants",
+  "name": "Ananda",
+  "kind": "Indian",
+  "place": "Maple Lawn, MD",
+  "blurb": "Elevated Indian cuisine, farm-to-table."
+ },
+ {
+  "slug": "mangomix",
+  "group": "restaurants",
+  "name": "Mango Mix",
+  "kind": "Fruteria",
+  "place": "Tampa, FL",
+  "blurb": "Colombian fruteria across two locations."
+ },
+ {
+  "slug": "rollinmullet",
+  "group": "restaurants",
+  "name": "The Rollin' Mullet",
+  "kind": "Food Truck",
+  "place": "Seminole Heights, FL",
+  "blurb": "1971 Airstream, lobster rolls and lawn games."
+ },
+ {
+  "slug": "roman-mobile-car-care",
+  "group": "auto detailing",
+  "name": "Roman Mobile Car Care",
+  "kind": "Mobile Detailing",
+  "place": "Clearwater, FL",
+  "blurb": "Service tiers, coverage zones and instant quotes."
+ },
+ {
+  "slug": "tropik-detailing-tampa",
+  "group": "auto detailing",
+  "name": "Tropik Detailing",
+  "kind": "Auto & Marine",
+  "place": "Tampa, FL",
+  "blurb": "Ceramic coating and paint correction, priced up front."
+ },
+ {
+  "slug": "crown-clean-auto-detailing",
+  "group": "auto detailing",
+  "name": "Crown Clean",
+  "kind": "Detailing",
+  "place": "Tampa Bay, FL",
+  "blurb": "Tampa Bay's elite mobile detailing."
+ },
+ {
+  "slug": "new-level-auto-detailing",
+  "group": "auto detailing",
+  "name": "New Level Detailing",
+  "kind": "Detailing",
+  "place": "Largo, FL",
+  "blurb": "Pinellas County mobile detailing with service tiers."
+ },
+ {
+  "slug": "jb-mobile-detailing",
+  "group": "auto detailing",
+  "name": "JB Mobile Detailing",
+  "kind": "Mobile Detailing",
+  "place": "Tampa, FL",
+  "blurb": "Mobile detailing built around repeat clients."
+ },
+ {
+  "slug": "sparklean-mobile-detailing",
+  "group": "auto detailing",
+  "name": "Sparklean",
+  "kind": "Mobile Detailing",
+  "place": "Ellicott City, MD",
+  "blurb": "Perfect 5.0 rating across 137 reviews."
+ },
+ {
+  "slug": "auto-obsessions-car-care",
+  "group": "auto detailing",
+  "name": "Auto Obsessions",
+  "kind": "Car Care",
+  "place": "Columbia, MD",
+  "blurb": "Full-service care with a detail-obsessed brand."
+ },
+ {
+  "slug": "ceramic-pro-atomic-auto-salon",
+  "group": "auto detailing",
+  "name": "Atomic Auto Salon",
+  "kind": "Ceramic Coating",
+  "place": "Columbia, MD",
+  "blurb": "Ceramic Pro Elite Dealer."
+ },
+ {
+  "slug": "sunny-nail-lounge",
+  "group": "nails & beauty",
+  "name": "Sunny Nail Lounge",
+  "kind": "Nail Salon",
+  "place": "Lakeland, FL",
+  "blurb": "Full service menu, gallery and online booking."
+ },
+ {
+  "slug": "paradise-nails",
+  "group": "nails & beauty",
+  "name": "Paradise Nails",
+  "kind": "Nail Salon",
+  "place": "Lakeland, FL",
+  "blurb": "Walk-in salon with scannable pricing."
+ },
+ {
+  "slug": "emii-beauty",
+  "group": "nails & beauty",
+  "name": "Emii Beauty",
+  "kind": "Lash & Brow",
+  "place": "Tampa, FL",
+  "blurb": "Certified lash and brow artist, portfolio-first."
+ },
+ {
+  "slug": "v-nail-and-beauty",
+  "group": "nails & beauty",
+  "name": "V Nail and Beauty",
+  "kind": "Nail Studio",
+  "place": "Westshore, FL",
+  "blurb": "Boutique nail studio with a clean service grid."
+ },
+ {
+  "slug": "t-and-d-nail-salon",
+  "group": "nails & beauty",
+  "name": "T&D Nail Salon",
+  "kind": "Nail Salon",
+  "place": "South Tampa, FL",
+  "blurb": "Nails done right in South Tampa."
+ },
+ {
+  "slug": "lv-nails-spa",
+  "group": "nails & beauty",
+  "name": "LV Nails Spa",
+  "kind": "Nail Salon",
+  "place": "Tampa, FL",
+  "blurb": "Neighborhood salon on W Hillsborough Ave."
+ },
+ {
+  "slug": "real-nail-spa",
+  "group": "nails & beauty",
+  "name": "Real Nail Spa",
+  "kind": "Nail Spa",
+  "place": "Columbia, MD",
+  "blurb": "4.9 stars across 134 reviews."
+ },
+ {
+  "slug": "vickies-nails",
+  "group": "nails & beauty",
+  "name": "Vickie's Nails",
+  "kind": "Nail Salon",
+  "place": "Columbia, MD",
+  "blurb": "Neighborhood nail salon on MD-108."
+ },
+ {
+  "slug": "levisa-massage-spa",
+  "group": "nails & beauty",
+  "name": "Levisa Massage Spa",
+  "kind": "Massage & Spa",
+  "place": "Maryland",
+  "blurb": "Therapeutic massage with online booking."
+ },
+ {
+  "slug": "peters-boat-repairs",
+  "group": "marine",
+  "name": "Peter's Inboard & Outboard",
+  "kind": "Marine Repair",
+  "place": "Tampa Bay, FL",
+  "blurb": "Marine mechanic — services, brands, fast contact."
+ },
+ {
+  "slug": "nautical-marine",
+  "group": "marine",
+  "name": "Nautical Marine",
+  "kind": "Repower & Service",
+  "place": "Tampa Bay, FL",
+  "blurb": "Tampa Bay's #1 outboard repower centre."
+ },
+ {
+  "slug": "h2o-marine",
+  "group": "marine",
+  "name": "H2O Marine",
+  "kind": "Boat Repair",
+  "place": "Sarasota, FL",
+  "blurb": "Boat repair since 2002, built on trust signals."
+ },
+ {
+  "slug": "tampa-fishing-charters",
+  "group": "marine",
+  "name": "Tampa Fishing Charters",
+  "kind": "Charters",
+  "place": "Tampa Bay, FL",
+  "blurb": "Inshore charters with trip types and booking."
+ },
+ {
+  "slug": "shallow-point-charters",
+  "group": "marine",
+  "name": "Shallow Point Charters",
+  "kind": "Charters",
+  "place": "Tampa Bay, FL",
+  "blurb": "Inshore fishing since 1998."
+ },
+ {
+  "slug": "slay-the-bay-charters",
+  "group": "marine",
+  "name": "Slay The Bay",
+  "kind": "Charters",
+  "place": "Tampa Bay, FL",
+  "blurb": "Inshore fishing charters, trips and rates."
+ },
+ {
+  "slug": "dc-society-ink",
+  "group": "tattoo",
+  "name": "DC Society Ink",
+  "kind": "Tattoo Studio",
+  "place": "South Tampa, FL",
+  "blurb": "Artist roster, galleries and consult requests."
+ },
+ {
+  "slug": "sun-coast-tattoos",
+  "group": "tattoo",
+  "name": "Sun Coast Tattoos",
+  "kind": "Tattoo",
+  "place": "St Pete Beach, FL",
+  "blurb": "Walk-ins welcome — flash, custom work, aftercare."
+ },
+ {
+  "slug": "ironblood-tattoos",
+  "group": "tattoo",
+  "name": "Iron Blood Tattoos",
+  "kind": "Tattoo & Piercing",
+  "place": "North Tampa, FL",
+  "blurb": "Custom tattoos and piercings, gallery-led."
+ },
+ {
+  "slug": "angry-raven-tattoo",
+  "group": "tattoo",
+  "name": "Angry Raven Tattoo",
+  "kind": "Tattoo",
+  "place": "Tampa, FL",
+  "blurb": "Custom work, walk-ins until 10 PM."
+ },
+ {
+  "slug": "tampa-tattoo-co",
+  "group": "tattoo",
+  "name": "Tampa Tattoo Co.",
+  "kind": "Tattoo",
+  "place": "Tampa, FL",
+  "blurb": "Custom tattoos, walk-ins welcome."
+ },
+ {
+  "slug": "las-vegas-tattoo-co",
+  "group": "tattoo",
+  "name": "Doc Dog's Las Vegas Tattoo",
+  "kind": "Tattoo & Piercing",
+  "place": "Ybor City, FL",
+  "blurb": "Ybor institution with a deep portfolio."
+ },
+ {
+  "slug": "mastercut-lawn-service",
+  "group": "home & trades",
+  "name": "Mastercut Lawn",
+  "kind": "Lawn Care",
+  "place": "Maryland",
+  "blurb": "Recurring plans with instant quote request."
+ },
+ {
+  "slug": "aguila-electrical",
+  "group": "home & trades",
+  "name": "Aguila Electrical",
+  "kind": "Electrician",
+  "place": "Tampa, FL",
+  "blurb": "Licensed electricians since 2004."
+ },
+ {
+  "slug": "stay-dry-roofing",
+  "group": "home & trades",
+  "name": "Stay Dry Roofing",
+  "kind": "Roofing",
+  "place": "Florida",
+  "blurb": "Storm response, financing and warranty blocks."
+ },
+ {
+  "slug": "plumbgreat-plumbing",
+  "group": "home & trades",
+  "name": "PlumbGreat Plumbing",
+  "kind": "Plumbing",
+  "place": "Maryland",
+  "blurb": "Emergency plumbing, call-first design."
+ },
+ {
+  "slug": "albert-ellis-landscaping",
+  "group": "home & trades",
+  "name": "Albert Ellis Landscaping",
+  "kind": "Landscaping",
+  "place": "Maryland",
+  "blurb": "Design, build and maintenance portfolio."
+ },
+ {
+  "slug": "precision-vision-lawns",
+  "group": "home & trades",
+  "name": "Precision Vision Lawns",
+  "kind": "Lawn Care",
+  "place": "Ellicott City, MD",
+  "blurb": "Neighborhood lawn care with seasonal plans."
+ }
+]
