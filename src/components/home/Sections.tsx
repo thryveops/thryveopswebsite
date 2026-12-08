@@ -288,7 +288,7 @@ export function WorkRail() {
           </div>
           <p className="max-w-sm text-sm text-mist">
             Client sites and a few of the 70+ concepts we&apos;ve designed.
-            Every frame is the real site, running.
+            Tap any one to open the live site.
           </p>
         </div>
 
