@@ -320,6 +320,20 @@ export const TESTIMONIALS = [
 
 export const CLIENT_WORK = [
   {
+    name: "Pour Me Up",
+    kind: "Music artist",
+    url: "https://pourmeup.co/",
+    note: "Artist website for dmvaidan",
+    pillars: ["Build"],
+  },
+  {
+    name: "Osmeac Solutions",
+    kind: "Hospitality staffing",
+    url: "https://osmeacsolutions.net/",
+    note: "Website for a veteran-led staffing company in Tampa",
+    pillars: ["Build"],
+  },
+  {
     name: "410 Odd Jobs Co.",
     kind: "Home services",
     url: "https://410oddjobs.com/",
