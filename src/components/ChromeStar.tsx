@@ -22,7 +22,7 @@ export function ChromeStar({ className = "" }: { className?: string }) {
     <motion.svg
       viewBox="-420 -420 840 840"
       aria-hidden="true"
-      className={className}
+      className={`will-change-transform ${className}`}
       animate={reduce ? undefined : { rotate: [0, 12, 0] }}
       transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
     >

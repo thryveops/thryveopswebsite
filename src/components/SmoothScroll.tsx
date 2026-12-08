@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
+import { cancelFrame, frame } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -12,14 +13,12 @@ export function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
     lenisRef.current = lenis;
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
+    // run Lenis inside motion's frame loop, so the page position and every
+    // scroll-linked animation update in the same frame (no one-frame lag/jitter)
+    const update = ({ timestamp }: { timestamp: number }) => lenis.raf(timestamp);
+    frame.update(update, true);
     return () => {
-      cancelAnimationFrame(raf);
+      cancelFrame(update);
       lenis.destroy();
       lenisRef.current = null;
     };

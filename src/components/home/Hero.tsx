@@ -49,14 +49,14 @@ export function Hero() {
   const starOpacity = useTransform(p, [0, 0.7, 1], [1, 0.55, 0.2]);
   const copyY = useTransform(p, [0, 0.6], [0, -160]);
   const copyOpacity = useTransform(p, [0, 0.45], [1, 0]);
-  const copyBlur = useTransform(p, [0, 0.45], ["blur(0px)", "blur(8px)"]);
 
   return (
     <div ref={pin} className="relative motion-safe:h-[175svh]">
       <section
         className="relative isolate flex min-h-[calc(100svh-124px)] flex-col overflow-hidden motion-safe:sticky motion-safe:top-[72px] motion-safe:h-[calc(100svh-72px)]"
         onPointerMove={(e) => {
-          if (reduce) return;
+          // mouse only: on phones a touch would fight the scroll
+          if (reduce || e.pointerType !== "mouse") return;
           const r = e.currentTarget.getBoundingClientRect();
           mx.set((e.clientX - r.left) / r.width - 0.5);
           my.set((e.clientY - r.top) / r.height - 0.5);
@@ -76,11 +76,11 @@ export function Hero() {
                 ? undefined
                 : { scale: starScale, rotate: starRotate, opacity: starOpacity }
             }
-            className="shrink-0"
+            className="shrink-0 will-change-transform"
           >
             <motion.div
               style={{ rotate: rot, y: shiftY }}
-              className="h-[min(130vh,1300px)] w-[min(130vh,1300px)] shrink-0"
+              className="will-change-transform h-[min(130vh,1300px)] w-[min(130vh,1300px)] shrink-0"
             >
               <ChromeStar className="size-full" />
             </motion.div>
@@ -97,9 +97,9 @@ export function Hero() {
           style={
             reduce
               ? undefined
-              : { y: copyY, opacity: copyOpacity, filter: copyBlur }
+              : { y: copyY, opacity: copyOpacity }
           }
-          className="wrap relative flex flex-1 flex-col items-center justify-center py-16 text-center"
+          className="wrap relative flex flex-1 flex-col items-center justify-center py-16 text-center will-change-transform"
         >
           <div
             aria-hidden="true"

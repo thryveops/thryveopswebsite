@@ -58,7 +58,7 @@ export function Nav() {
     <header className="sticky top-0 z-40" onMouseLeave={closeSoon}>
       <div
         className={`transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          scrolled || open || menu ? "border-b border-line bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
+          scrolled || open || menu ? "border-b border-line bg-ink/85 backdrop-blur-md" : "border-b border-transparent"
         }`}
       >
         <nav className="wrap flex h-[72px] items-center justify-between" aria-label="Main">

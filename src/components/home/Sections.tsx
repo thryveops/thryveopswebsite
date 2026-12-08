@@ -256,10 +256,16 @@ export function WorkRail() {
   const skewY = useTransform(smooth, [-1200, 0, 1200], [3, 0, -3], {
     clamp: true,
   });
-  const shadow = useTransform(smooth, (v) => {
-    const k = Math.min(1, Math.abs(v) / 600);
-    return `${Math.sign(-v) * k * 60}px ${24 + k * 40}px ${50 + k * 60}px oklch(0% 0 0 / ${0.25 + k * 0.5})`;
-  });
+  // the shadow is its own pre-blurred layer that only slides and fades, so the
+  // browser never has to repaint a box-shadow while the row moves
+  const shadowX = useTransform(
+    smooth,
+    (v) => -Math.sign(v) * Math.min(1, Math.abs(v) / 600) * 60,
+  );
+  const shadowOpacity = useTransform(
+    smooth,
+    (v) => 0.35 + Math.min(1, Math.abs(v) / 600) * 0.55,
+  );
 
   return (
     <section
@@ -306,20 +312,27 @@ export function WorkRail() {
                 rel="noopener"
                 className="group block"
               >
-                <motion.div
-                  style={{ rotateY, skewY, boxShadow: shadow }}
-                  className="overflow-hidden rounded-[10px] will-change-transform"
-                >
-                  <div className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
-                    <LivePreview
-                      url={r.url}
-                      title={`${r.name} website`}
-                      chrome={false}
-                      height={1120}
-                      className="!rounded-none !border-0"
-                    />
-                  </div>
-                </motion.div>
+                <div className="relative">
+                  <motion.div
+                    aria-hidden="true"
+                    style={{ x: shadowX, opacity: shadowOpacity }}
+                    className="absolute inset-x-3 -bottom-8 top-12 rounded-[10px] bg-black blur-2xl will-change-transform"
+                  />
+                  <motion.div
+                    style={{ rotateY, skewY }}
+                    className="relative overflow-hidden rounded-[10px] will-change-transform"
+                  >
+                    <div className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+                      <LivePreview
+                        url={r.url}
+                        title={`${r.name} website`}
+                        chrome={false}
+                        height={1120}
+                        className="!rounded-none !border-0"
+                      />
+                    </div>
+                  </motion.div>
+                </div>
                 <p className="mt-4 text-sm text-paper">{r.name}</p>
                 <p className="text-sm text-fog">({r.sub})</p>
               </a>
@@ -610,7 +623,7 @@ export function FinalCta() {
       <motion.div
         aria-hidden="true"
         style={{ rotate, scale }}
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -ml-[min(55vw,450px)] -mt-[min(55vw,450px)] size-[min(110vw,900px)] opacity-80 motion-reduce:!transform-none"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -ml-[min(55vw,450px)] -mt-[min(55vw,450px)] size-[min(110vw,900px)] opacity-80 will-change-transform motion-reduce:!transform-none"
       >
         <ChromeStar className="size-full" />
       </motion.div>
