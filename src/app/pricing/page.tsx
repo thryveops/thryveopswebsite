@@ -7,7 +7,7 @@ import { ONE_TIME } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "ThryveOps plans start at $150/mo. Websites from $1,500, or $0 down with Grow.",
+  description: "ThryveOps plans start at $150/mo. Websites from $750, or $0 down with Grow.",
 };
 
 export default function PricingPage() {

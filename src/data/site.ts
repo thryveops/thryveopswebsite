@@ -76,7 +76,7 @@ export const PILLARS = [
       "Workflow automation",
       "AI tools",
     ],
-    from: "Lead lists from $300",
+    from: "Automations from $750",
     tint: "oklch(72% 0.09 250)",
   },
 ];
@@ -158,12 +158,12 @@ export const ONE_TIME = [
   },
   {
     name: "Business Website",
-    price: "From $2,000",
+    price: "From $1,500",
     desc: "Up to 10 pages, service-area pages, booking or quote flow, 3 rounds of revisions",
   },
   {
     name: "Custom Website",
-    price: "From $5,000",
+    price: "From $2,000",
     desc: "Online store, integrations and custom features",
   },
   {
@@ -183,7 +183,7 @@ export const ONE_TIME = [
   },
   {
     name: "Lead List",
-    price: "From $300",
+    price: "By quote",
     desc: "Targeted business or contact list from public sources",
   },
   {
@@ -213,22 +213,22 @@ export const ONE_TIME = [
   },
   {
     name: "Google Profile Setup",
-    price: "$299",
+    price: "$150",
     desc: "Claimed, verified and fully filled out",
   },
   {
     name: "Logo & Brand Kit",
-    price: "$500",
+    price: "From $500",
     desc: "Logo, colors, fonts and social media templates",
   },
   {
     name: "NFC Review Tags",
     price: "$40 each",
-    desc: "Tap-to-review tags for your counter, truck or front desk",
+    desc: "Tap-to-review tags for your counter, truck or front desk. Bulk pricing available",
   },
   {
     name: "Extra Page",
-    price: "$150",
+    price: "From $100",
     desc: "Added to your site after launch",
   },
 ];
@@ -236,9 +236,9 @@ export const ONE_TIME = [
 /** Starting prices for one-time work, shown under the plan cards on the homepage. */
 export const PROJECT_FROM = [
   { label: "Websites", price: "$750" },
+  { label: "Custom sites", price: "$2,000" },
   { label: "Web apps", price: "$7,500" },
   { label: "Automations", price: "$750" },
-  { label: "Lead lists", price: "$300" },
 ];
 
 export const FAQS = [

@@ -351,7 +351,7 @@ export const SERVICES_V2: Service[] = [
       "Cleaned, de-duplicated and ready for your CRM",
       "One-time lists or a recurring data feed",
     ],
-    price: "From $300 per list",
+    price: "By quote",
     proof: {
       client: "A talent agency",
       note: "Custom data collection project",
