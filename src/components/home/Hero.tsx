@@ -1,179 +1,161 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { HERO_BUILDS } from "@/data/site";
-import { LivePreview } from "../LivePreview";
-import { Snowfall, useSeason } from "../Season";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { CALENDLY } from "@/data/site";
 import { WordRise } from "../Reveal";
+import { ChromeStar } from "../ChromeStar";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+/**
+ * Homepage hero, studio style: a large glossy chrome star filling the screen,
+ * with the headline, a short note and the actions centered inside it.
+ *
+ * On scroll the hero stays pinned while the star zooms and turns and the copy
+ * lifts away; the next section slides up over it (the panel in app/page.tsx,
+ * whose -mt matches the extra height here). With reduced motion it is a
+ * plain, unpinned section.
+ */
 export function Hero() {
-  const season = useSeason();
   const reduce = useReducedMotion();
-  const [front, setFront] = useState(0);
 
-  // pointer parallax
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 120, damping: 20 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 120, damping: 20 });
+  const rot = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), {
+    stiffness: 40,
+    damping: 18,
+  });
+  const shiftY = useSpring(useTransform(my, [-0.5, 0.5], [-24, 24]), {
+    stiffness: 40,
+    damping: 18,
+  });
 
-  useEffect(() => {
-    if (reduce) return;
-    const id = setInterval(() => setFront((f) => (f + 1) % HERO_BUILDS.length), 5200);
-    return () => clearInterval(id);
-  }, [reduce]);
+  const pin = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: p } = useScroll({
+    target: pin,
+    offset: ["start start", "end end"],
+  });
+  const starScale = useTransform(p, [0, 1], [1, 2.6]);
+  const starRotate = useTransform(p, [0, 1], [0, 50]);
+  const starOpacity = useTransform(p, [0, 0.7, 1], [1, 0.55, 0.2]);
+  const copyY = useTransform(p, [0, 0.6], [0, -160]);
+  const copyOpacity = useTransform(p, [0, 0.45], [1, 0]);
+  const copyBlur = useTransform(p, [0, 0.45], ["blur(0px)", "blur(8px)"]);
 
   return (
-    <section
-      className="relative isolate overflow-hidden"
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width - 0.5);
-        my.set((e.clientY - r.top) / r.height - 0.5);
-      }}
-    >
-      {/* light + grid */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute -top-40 left-1/2 h-[720px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,oklch(100%_0_0/0.09),transparent)]" />
+    <div ref={pin} className="relative motion-safe:h-[175svh]">
+      <section
+        className="relative isolate flex min-h-[calc(100svh-124px)] flex-col overflow-hidden motion-safe:sticky motion-safe:top-[72px] motion-safe:h-[calc(100svh-72px)]"
+        onPointerMove={(e) => {
+          if (reduce) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          mx.set((e.clientX - r.left) / r.width - 0.5);
+          my.set((e.clientY - r.top) / r.height - 0.5);
+        }}
+      >
+        {/* chrome star */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center"
+          initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.8, ease: EASE }}
+        >
+          <motion.div
+            style={
+              reduce
+                ? undefined
+                : { scale: starScale, rotate: starRotate, opacity: starOpacity }
+            }
+            className="shrink-0"
+          >
+            <motion.div
+              style={{ rotate: rot, y: shiftY }}
+              className="h-[min(130vh,1300px)] w-[min(130vh,1300px)] shrink-0"
+            >
+              <ChromeStar className="size-full" />
+            </motion.div>
+          </motion.div>
+        </motion.div>
+        {/* vignette so text stays readable */}
         <div
-          className="absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, oklch(100% 0 0 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, oklch(100% 0 0 / 0.06) 1px, transparent 1px)",
-            backgroundSize: "72px 72px",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_35%,oklch(15.5%_0.006_255/0.85)_100%)]"
         />
-      </div>
-      <Snowfall />
 
-      <div className="wrap grid items-center gap-14 pb-24 pt-14 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:pb-32">
-        <div>
+        {/* centered copy, sitting in the dark middle of the star */}
+        <motion.div
+          style={
+            reduce
+              ? undefined
+              : { y: copyY, opacity: copyOpacity, filter: copyBlur }
+          }
+          className="wrap relative flex flex-1 flex-col items-center justify-center py-16 text-center"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[80%] w-[min(1000px,100vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,oklch(15.5%_0.006_255/0.8),oklch(15.5%_0.006_255/0.45)_60%,transparent)]"
+          />
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE }}
-            className="eyebrow mb-7 flex items-center gap-3"
+            className="mono-label mb-7"
           >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent)] opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-[var(--accent)]" />
-            </span>
-            Websites &amp; Google growth for local businesses
+            Build · Grow · Automate
           </motion.p>
 
-          <h1 className="display text-[clamp(3.2rem,6.4vw,6rem)]">
-            <WordRise text="More calls." className="block" delay={0.1} />
-            <WordRise text="More reviews." className="block" delay={0.25} />
-            <WordRise text="More customers." className="block italic text-[var(--accent)]" delay={0.4} />
+          <h1 className="text-[clamp(2.8rem,7vw,7rem)] font-light leading-[0.98] tracking-[-0.05em]">
+            <WordRise text="Technology that" className="block" delay={0.15} />{" "}
+            <WordRise
+              text="grows your business."
+              className="block text-[var(--accent)]"
+              delay={0.3}
+            />
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: EASE, delay: 0.75 }}
-            className="mt-8 max-w-md text-lg leading-relaxed text-mist"
+            transition={{ duration: 0.9, ease: EASE, delay: 0.6 }}
+            className="mt-8 max-w-xl text-base leading-relaxed text-mist md:text-lg"
           >
-            We build fast websites and run your Google profile, reviews and ads, so customers near you find you
-            first. See a free mockup of your new homepage before you pay anything.
+            Websites, marketing and data tools for local shops and growing
+            companies, built by one team that cares whether they bring in work.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: EASE, delay: 0.9 }}
-            className="mt-10 flex flex-wrap items-center gap-3"
+            transition={{ duration: 0.9, ease: EASE, delay: 0.75 }}
+            className="mt-10 flex flex-wrap justify-center gap-3"
           >
-            <Link href="/contact" className="btn-primary chrome">
-              Get my free mockup <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/pricing" className="btn-ghost">
-              See pricing
+            <a
+              href={CALENDLY}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary chrome"
+            >
+              Book a free call <span aria-hidden="true">→</span>
+            </a>
+            <Link
+              href="/services"
+              className="btn-ghost bg-ink/50 backdrop-blur-md"
+            >
+              Explore services
             </Link>
           </motion.div>
-
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 1.15 }}
-            className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-fog"
-          >
-            {["$0-down websites", "Free mockup first", "Plans from $150/mo"].map((t) => (
-              <li key={t} className="flex items-center gap-2">
-                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="text-[var(--accent)]">
-                  <path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
-                {t}
-              </li>
-            ))}
-          </motion.ul>
-        </div>
-
-        {/* stack of live builds */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.4, ease: EASE, delay: 0.35 }}
-          className="relative mx-auto w-full max-w-[640px] pt-[72px] [perspective:1600px] lg:pt-0"
-        >
-          <motion.div
-            style={reduce ? undefined : { rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-            className="relative aspect-[1280/900]"
-          >
-            {HERO_BUILDS.map((b, i) => {
-              const pos = (i - front + HERO_BUILDS.length) % HERO_BUILDS.length; // 0 = front
-              return (
-                <motion.div
-                  key={b.slug}
-                  className="absolute inset-x-0 top-0"
-                  animate={{
-                    y: pos * -34,
-                    x: pos * 26,
-                    scale: 1 - pos * 0.06,
-                    opacity: pos === 2 ? 0.45 : 1,
-                    zIndex: 10 - pos,
-                  }}
-                  transition={{ duration: 1.2, ease: EASE }}
-                  style={{ transformOrigin: "top right" }}
-                >
-                  <LivePreview
-                    url={b.url}
-                    title={`${b.name} website`}
-                    eager
-                    className={`shadow-[0_40px_120px_-30px_oklch(0%_0_0/0.9)] ${pos === 0 ? "" : "pointer-events-none"}`}
-                  />
-                </motion.div>
-              );
-            })}
-          </motion.div>
-          <div className="mt-6 flex items-center justify-between text-xs text-fog">
-            <motion.span key={front} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
-              {HERO_BUILDS[front].name} · {HERO_BUILDS[front].kind}
-            </motion.span>
-            <span className="-my-4 flex">
-              {HERO_BUILDS.map((b, i) => (
-                <button
-                  key={b.slug}
-                  onClick={() => setFront(i)}
-                  aria-label={`Show ${b.name}`}
-                  aria-pressed={i === front}
-                  className="group grid size-11 place-items-center"
-                >
-                  <span
-                    className={`block h-1 rounded-full transition-all duration-300 ${i === front ? "w-6 bg-paper" : "w-2 bg-white/25 group-hover:bg-white/50"}`}
-                  />
-                </button>
-              ))}
-            </span>
-          </div>
         </motion.div>
-      </div>
-      {season === "holiday" && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent" />
-      )}
-    </section>
+      </section>
+    </div>
   );
 }

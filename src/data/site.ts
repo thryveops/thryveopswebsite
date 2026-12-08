@@ -21,6 +21,66 @@ export const NAV = [
   { href: "/about", label: "About" },
 ];
 
+/** What scrolls under the homepage hero. */
+export const CAPABILITIES = [
+  "Websites",
+  "Web apps",
+  "Client portals",
+  "Google profiles",
+  "Local SEO",
+  "Reviews",
+  "Social media",
+  "Meta ads",
+  "Lead lists",
+  "Dashboards",
+  "Workflow automation",
+  "AI tools",
+];
+
+/** The three service pillars (see the v2 positioning doc). */
+export const PILLARS = [
+  {
+    n: "01",
+    name: "Build",
+    tagline: "Websites and software that bring in work.",
+    short:
+      "Fast, custom websites and web apps, built around what your customers need to do next: call, book, buy or log in.",
+    services: ["Websites", "Web apps & portals", "CMS", "Website care"],
+    from: "Websites from $750",
+    tint: "oklch(92% 0.01 250)",
+  },
+  {
+    n: "02",
+    name: "Grow",
+    tagline: "Marketing that puts you in front of customers.",
+    short:
+      "We run your Google profile, reviews, social media and Meta ads as one plan, and report on what it brings in.",
+    services: [
+      "Google profile & local SEO",
+      "Reviews",
+      "Social media",
+      "Meta ads",
+    ],
+    from: "Plans from $1,500/mo",
+    tint: "oklch(83% 0.11 82)",
+  },
+  {
+    n: "03",
+    name: "Automate",
+    tagline: "Data and automation that give you hours back.",
+    short:
+      "Lead lists and market data from public sources, live dashboards, and workflows and AI tools that do the busywork for you.",
+    services: [
+      "Lead lists & market data",
+      "Dashboards",
+      "Workflow automation",
+      "AI tools",
+    ],
+    from: "Lead lists from $300",
+    tint: "oklch(72% 0.09 250)",
+  },
+];
+
 export const INDUSTRIES = [
   "Home Services",
   "Barbershops",
@@ -60,7 +120,7 @@ export const PLANS: Plan[] = [
   },
   {
     name: "Grow",
-    price: "$500",
+    price: "$1,500",
     per: "/mo",
     pitch: "More calls from Google, every month.",
     features: [
@@ -76,13 +136,13 @@ export const PLANS: Plan[] = [
   },
   {
     name: "Dominate",
-    price: "$1,750",
+    price: "$2,500",
     per: "/mo + ad spend",
     pitch: "Ad dollars behind everything Grow does.",
     features: [
       "Everything in Grow",
       "Facebook and Instagram ads",
-      "12 social posts a month",
+      "Social media posts",
       "Campaign landing pages",
       "Monthly performance call",
     ],
@@ -91,14 +151,94 @@ export const PLANS: Plan[] = [
 ];
 
 export const ONE_TIME = [
-  { name: "Starter Website", price: "$1,500", desc: "Up to 5 pages, quote or contact form, 2 rounds of revisions" },
-  { name: "Business Website", price: "$3,000", desc: "Up to 10 pages, service-area pages, booking or quote flow, 3 rounds of revisions" },
-  { name: "Custom Build", price: "From $5,000", desc: "Online store, client portal, integrations or a web app" },
-  { name: "$0-Down Website", price: "$0", desc: "A Starter or Business site when you sign a 12-month Grow plan" },
-  { name: "Google Profile Setup", price: "$299", desc: "Claimed, verified and fully filled out" },
-  { name: "Logo & Brand Kit", price: "$500", desc: "Logo, colors, fonts and social media templates" },
-  { name: "NFC Review Tags", price: "$40 each", desc: "Tap-to-review tags for your counter, truck or front desk" },
-  { name: "Extra Page", price: "$150", desc: "Added to your site after launch" },
+  {
+    name: "Starter Website",
+    price: "From $750",
+    desc: "Up to 5 pages, quote or contact form, 2 rounds of revisions",
+  },
+  {
+    name: "Business Website",
+    price: "From $2,000",
+    desc: "Up to 10 pages, service-area pages, booking or quote flow, 3 rounds of revisions",
+  },
+  {
+    name: "Custom Website",
+    price: "From $5,000",
+    desc: "Online store, integrations and custom features",
+  },
+  {
+    name: "Web App or Portal",
+    price: "From $7,500",
+    desc: "Client portals, internal tools and web apps",
+  },
+  {
+    name: "CMS",
+    price: "By quote, from ~$1,500",
+    desc: "Edit your own pages, blog or listings without a developer",
+  },
+  {
+    name: "$0-Down Website",
+    price: "$0",
+    desc: "A Starter or Business site when you sign 12 months of Care or Grow",
+  },
+  {
+    name: "Lead List",
+    price: "From $300",
+    desc: "Targeted business or contact list from public sources",
+  },
+  {
+    name: "Workflow Automation",
+    price: "From $750",
+    desc: "Connect your tools so leads, invoices and follow-ups move on their own",
+  },
+  {
+    name: "Dashboard",
+    price: "From $1,000",
+    desc: "Sales, ads and leads in one live view, plus a monthly service fee",
+  },
+  {
+    name: "AI Assistant or Tool",
+    price: "From $1,500",
+    desc: "Chat assistants, AI intake forms and document automation, plus a monthly service fee",
+  },
+  {
+    name: "Custom Data Project",
+    price: "From $1,500",
+    desc: "Market or competitor data collected and cleaned for you",
+  },
+  {
+    name: "Recurring Data Feed",
+    price: "From $250/mo",
+    desc: "Fresh lead or market data delivered on a schedule",
+  },
+  {
+    name: "Google Profile Setup",
+    price: "$299",
+    desc: "Claimed, verified and fully filled out",
+  },
+  {
+    name: "Logo & Brand Kit",
+    price: "$500",
+    desc: "Logo, colors, fonts and social media templates",
+  },
+  {
+    name: "NFC Review Tags",
+    price: "$40 each",
+    desc: "Tap-to-review tags for your counter, truck or front desk",
+  },
+  {
+    name: "Extra Page",
+    price: "$150",
+    desc: "Added to your site after launch",
+  },
+];
+
+/** Starting prices for one-time work, shown under the plan cards on the homepage. */
+export const PROJECT_FROM = [
+  { label: "Websites", price: "$750" },
+  { label: "Web apps", price: "$7,500" },
+  { label: "Automations", price: "$750" },
+  { label: "Lead lists", price: "$300" },
 ];
 
 export const FAQS = [
@@ -128,60 +268,26 @@ export const FAQS = [
   },
 ];
 
-export const SERVICES = [
-  {
-    n: "01",
-    title: "Websites that win the call",
-    short: "Fast, custom, mobile-first sites built around one goal: getting the phone to ring.",
-    points: [
-      "Custom design, never a template",
-      "Click-to-call, quote and booking forms",
-      "Service-area pages for every town you serve",
-      "Hosting, backups and edits handled on Care",
-    ],
-    from: "From $1,500, or $0 down with Grow",
-  },
-  {
-    n: "02",
-    title: "Google profile & reviews",
-    short: "We run your Google Business Profile and help happy customers leave 5-star reviews.",
-    points: [
-      "Profile claimed, verified and fully filled out",
-      "Weekly posts, photos and Q&A updates",
-      "Review requests by text and email",
-      "NFC tap-to-review tags for your counter or truck",
-    ],
-    from: "Included in Grow, from $500/mo",
-  },
-  {
-    n: "03",
-    title: "Meta ads & social",
-    short: "Facebook and Instagram campaigns plus content that keeps you top of mind.",
-    points: [
-      "Targeting by town and radius",
-      "Campaign landing pages built in-house",
-      "12 designed social posts a month",
-      "Ad spend paid straight to Meta, no markup",
-    ],
-    from: "Included in Dominate, from $1,750/mo",
-  },
-];
-
 export const PROCESS = [
   {
     n: "01",
-    title: "Free mockup & audit",
-    body: "Tell us about your business. We design a mockup of your new homepage and review your Google profile, free, before you commit to anything.",
+    title: "Free call",
+    body: "30 minutes on your business, your goals and what's slowing you down. No pitch deck, no pressure.",
   },
   {
     n: "02",
-    title: "Build & launch",
-    body: "We build your site, set up your Google profile and tracking, and launch. You approve every page before it goes live.",
+    title: "Plan & quote",
+    body: "You get a written plan and a fixed quote. Website projects come with a free homepage mockup, so you see it before you pay.",
   },
   {
     n: "03",
-    title: "Grow every month",
-    body: "We post to your profile, add pages, bring in reviews and send a plain-English report each month on calls, clicks and reviews.",
+    title: "Build & launch",
+    body: "We build it, connect your tools and launch. You approve every page, campaign and workflow before it goes live.",
+  },
+  {
+    n: "04",
+    title: "Run & improve",
+    body: "Monthly plans keep it working: updates, new pages and automations, and a plain-English report on what it brought in.",
   },
 ];
 
@@ -192,6 +298,7 @@ export const TESTIMONIALS = [
     name: "Ahmad A.",
     company: "410 Odd Jobs Co.",
     logo: "/images/odd_jobs_logo.png",
+    pillar: "Build",
   },
   {
     quote:
@@ -199,6 +306,7 @@ export const TESTIMONIALS = [
     name: "Hannah Moon",
     company: "Content Creator",
     logo: "/images/hannah_moon_logo.png",
+    pillar: "Build",
   },
   {
     quote:
@@ -206,19 +314,52 @@ export const TESTIMONIALS = [
     name: "Noah W.",
     company: "Aloura",
     logo: "/images/aloura_logo.jpeg",
+    pillar: "Grow",
   },
 ];
 
 export const CLIENT_WORK = [
-  { name: "410 Odd Jobs Co.", kind: "Home services", url: "https://410oddjobs.com/", note: "Website, service-area pages and local SEO" },
-  { name: "Mental Game", kind: "Music & wellness", url: "https://www.mentalgame.company/", note: "Brand identity and website" },
-  { name: "NYX", kind: "Club & lounge", url: "https://nyxnights.club/", note: "Full branding and CMS build, launched in 3 weeks" },
-  { name: "Big League Barbershop", kind: "Barbershop", url: "https://big-league-barbershop.vercel.app", note: "Custom Square booking flow, team profiles and gallery" },
+  {
+    name: "410 Odd Jobs Co.",
+    kind: "Home services",
+    url: "https://410oddjobs.com/",
+    note: "Website, service-area pages and local SEO",
+    pillars: ["Build", "Grow"],
+  },
+  {
+    name: "Mental Game",
+    kind: "Music & wellness",
+    url: "https://www.mentalgame.company/",
+    note: "Brand identity and website",
+    pillars: ["Build"],
+  },
+  {
+    name: "NYX",
+    kind: "Club & lounge",
+    url: "https://nyxnights.club/",
+    note: "Full branding and CMS build, launched in 3 weeks",
+    pillars: ["Build"],
+  },
+  {
+    name: "Big League Barbershop",
+    kind: "Barbershop",
+    url: "https://big-league-barbershop.vercel.app",
+    note: "Custom Square booking flow, team profiles and gallery",
+    pillars: ["Build"],
+  },
 ];
 
 export const TEAM = [
-  { name: "Karl Quist-Therson", role: "CEO & Co-Founder", img: "/images/karl.png" },
-  { name: "Jacob Skintges", role: "CMO & Co-Founder", img: "/images/jacob.png" },
+  {
+    name: "Karl Quist-Therson",
+    role: "CEO & Co-Founder",
+    img: "/images/karl.png",
+  },
+  {
+    name: "Jacob Skintges",
+    role: "CMO & Co-Founder",
+    img: "/images/jacob.png",
+  },
   { name: "Ethan Addo", role: "CFO & Co-Founder", img: "/images/ethan.png" },
   { name: "Shiva Sharma", role: "CTO & Co-Founder", img: "/images/shiva.png" },
 ];
@@ -238,11 +379,19 @@ export type Build = {
   blurb: string;
   url: string;
 };
-export const BUILDS: Build[] = (buildsJson as Omit<Build, "url">[]).map((b) => ({
-  ...b,
-  url: OVERRIDE[b.slug] ?? PREVIEW_BASE + b.slug,
-}));
-export const BUILD_GROUPS = Array.from(new Set(BUILDS.map((b) => b.group))).filter((g) => g !== "featured");
-export const HERO_BUILDS = ["plumbgreat-plumbing", "little-tina-cafe", "big-league-barbershop"]
+export const BUILDS: Build[] = (buildsJson as Omit<Build, "url">[]).map(
+  (b) => ({
+    ...b,
+    url: OVERRIDE[b.slug] ?? PREVIEW_BASE + b.slug,
+  }),
+);
+export const BUILD_GROUPS = Array.from(
+  new Set(BUILDS.map((b) => b.group)),
+).filter((g) => g !== "featured");
+export const HERO_BUILDS = [
+  "plumbgreat-plumbing",
+  "little-tina-cafe",
+  "big-league-barbershop",
+]
   .map((s) => BUILDS.find((b) => b.slug === s))
   .filter(Boolean) as Build[];

@@ -1,59 +1,53 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/PageHeader";
-import { Reveal } from "@/components/Reveal";
-import { LivePreview } from "@/components/LivePreview";
-import { CLIENT_WORK } from "@/data/site";
-import { WorkGrid } from "./WorkGrid";
+import { Reveal, WordRise } from "@/components/Reveal";
+import { CALENDLY, CONTACT_EMAIL } from "@/data/site";
+import { FloatingStars } from "./FloatingStars";
+import { WorkGallery } from "./WorkGallery";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Client websites and 80+ website concepts ThryveOps has designed for local businesses.",
+  description:
+    "Client websites, marketing work and website concepts by ThryveOps. Every frame is the live site.",
 };
 
 export default function WorkPage() {
   return (
-    <>
-      <PageHeader
-        eyebrow="Work"
-        title="Real sites,"
-        accent="running live."
-        intro="Every frame on this page is the actual website, not a screenshot. Click any one to open it."
-      />
-      <section className="wrap py-24 md:py-32">
-        <Reveal className="mb-14">
-          <p className="eyebrow mb-4">Client launches</p>
-          <h2 className="display text-5xl">Built for clients</h2>
-        </Reveal>
-        <ul className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-          {CLIENT_WORK.map((c, i) => (
-            <Reveal as="li" key={c.url} delay={(i % 2) * 0.1}>
-              <a href={c.url} target="_blank" rel="noopener" className="group block">
-                <div className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2">
-                  <LivePreview url={c.url} title={`${c.name} website`} />
-                </div>
-                <div className="mt-5 flex items-baseline justify-between gap-4">
-                  <p className="display text-3xl">{c.name}</p>
-                  <span className="text-sm text-fog">{c.kind}</span>
-                </div>
-                <p className="mt-1 text-sm text-mist">{c.note}</p>
-              </a>
-            </Reveal>
-          ))}
-        </ul>
-      </section>
-      <section className="border-t border-line bg-ink-2">
-        <div className="wrap py-24 md:py-32">
-          <Reveal className="mb-12 max-w-2xl">
-            <p className="eyebrow mb-4">Concept builds</p>
-            <h2 className="display text-5xl">Built for your industry</h2>
-            <p className="mt-5 text-mist">
-              Full website concepts we designed for real local businesses. This is the free mockup we&apos;d make for
-              you, done ahead of time.
-            </p>
-          </Reveal>
-          <WorkGrid />
+    <div className="relative isolate overflow-hidden">
+      <FloatingStars />
+
+      <section className="wrap pb-28 pt-16 md:pb-40 md:pt-24">
+        <div className="mb-10 text-center">
+          <p className="mono-label mb-6">Work</p>
+          <h1 className="text-[clamp(3rem,7vw,6.4rem)] font-light leading-[0.98] tracking-[-0.05em]">
+            <WordRise text="Selected projects" />
+          </h1>
+          <p className="mx-auto mt-6 max-w-md text-mist">
+            Client launches and the concepts we&apos;ve designed. Every frame is
+            the real site, running. Click any one to open it.
+          </p>
         </div>
+
+        <WorkGallery />
+
+        <Reveal className="mt-32 text-center">
+          <p className="text-mist">
+            Looking for a partner on your next project?
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="btn-ghost">
+              {CONTACT_EMAIL} <span aria-hidden="true">↘</span>
+            </a>
+            <a
+              href={CALENDLY}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary chrome"
+            >
+              Book a free call <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </Reveal>
       </section>
-    </>
+    </div>
   );
 }

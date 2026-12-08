@@ -7,17 +7,27 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-ink-2">
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="display max-w-sm text-4xl text-paper">
-            Websites, Google growth and ads for local businesses.
+          <p className="max-w-sm text-4xl font-light leading-[1.05] tracking-[-0.04em] text-paper">
+            Technology that grows your business.
           </p>
-          <p className="mt-4 text-sm text-fog">Based in Columbia, MD. Serving Maryland, Virginia and Florida.</p>
+          <p className="mt-4 max-w-sm text-sm text-fog">
+            Websites, marketing, data and automation. Based in Columbia, MD,
+            working with businesses everywhere.
+          </p>
         </div>
         <div>
-          <p className="eyebrow mb-4">Site</p>
+          <p className="mono-label mb-4">Site</p>
           <ul className="space-y-2.5 text-sm">
-            {[{ href: "/", label: "Home" }, ...NAV, { href: "/contact", label: "Contact" }].map((l) => (
+            {[
+              { href: "/", label: "Home" },
+              ...NAV,
+              { href: "/contact", label: "Contact" },
+            ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="link-underline text-mist hover:text-paper">
+                <Link
+                  href={l.href}
+                  className="link-underline text-mist hover:text-paper"
+                >
                   {l.label}
                 </Link>
               </li>
@@ -25,15 +35,23 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="eyebrow mb-4">Talk to us</p>
+          <p className="mono-label mb-4">Talk to us</p>
           <ul className="space-y-2.5 text-sm">
             <li>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="link-underline text-mist hover:text-paper">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="link-underline text-mist hover:text-paper"
+              >
                 {CONTACT_EMAIL}
               </a>
             </li>
             <li>
-              <a href={INSTAGRAM} target="_blank" rel="noopener" className="link-underline text-mist hover:text-paper">
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noopener"
+                className="link-underline text-mist hover:text-paper"
+              >
                 Instagram @thryveops
               </a>
             </li>

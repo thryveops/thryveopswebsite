@@ -2,62 +2,73 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { CALENDLY, CONTACT_EMAIL } from "@/data/site";
+import { CALENDLY, CONTACT_EMAIL, INSTAGRAM } from "@/data/site";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Ask ThryveOps for a free homepage mockup and Google profile check.",
+  description:
+    "Start a project with ThryveOps: websites, marketing, data and automation. Send a short brief or book a free call.",
 };
-
-const STEPS = [
-  "We reply within 24 hours",
-  "We design a free mockup of your homepage",
-  "A short call to walk you through it",
-  "A plan and price if it's a good fit",
-];
 
 export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
-        title="Let's get you"
-        accent="more customers."
-        intro="Tell us about your business. We'll reply within 24 hours to set up your free homepage mockup and Google profile check."
-      />
-      <section className="wrap grid gap-16 py-24 md:grid-cols-[0.8fr_1.2fr] md:py-32">
-        <Reveal>
-          <p className="eyebrow mb-6">What happens next</p>
-          <ol className="space-y-5">
-            {STEPS.map((s, i) => (
-              <li key={s} className="flex gap-5">
-                <span className="display text-3xl leading-none text-[var(--accent)]">{i + 1}</span>
-                <span className="pt-1 text-mist">{s}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-14 space-y-6 border-t border-line pt-10 text-sm">
-            <div>
-              <p className="eyebrow mb-2">Email</p>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="link-underline text-lg text-paper">
-                {CONTACT_EMAIL}
-              </a>
-            </div>
-            <div>
-              <p className="eyebrow mb-2">Rather talk now?</p>
-              <a href={CALENDLY} target="_blank" rel="noopener" className="link-underline text-lg text-paper">
-                Book a call on our calendar →
-              </a>
-            </div>
-            <div>
-              <p className="eyebrow mb-2">Based in</p>
-              <p className="text-lg text-paper">Columbia, MD · serving MD, VA and FL</p>
-            </div>
+        eyebrow="Start a project"
+        title="Tell us what"
+        accent="you're building."
+        intro="Fill in the blanks below. It takes about a minute, and it helps us make the first call useful."
+      >
+        <div className="mt-12 grid gap-4 md:grid-cols-[1.2fr_1fr_1fr]">
+          <a
+            href={CALENDLY}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between gap-6 rounded-2xl border border-line-strong bg-ink-2/70 p-6 backdrop-blur-md transition-colors hover:border-paper"
+          >
+            <span>
+              <span className="mono-label block">Prefer to talk?</span>
+              <span className="mt-2 block text-lg font-light tracking-[-0.02em]">
+                Book a free 30-minute call
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="text-xl text-fog transition-transform group-hover:translate-x-1 group-hover:text-paper"
+            >
+              →
+            </span>
+          </a>
+          <div className="rounded-2xl border border-line p-6">
+            <span className="mono-label block">Email</span>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="link-underline mt-2 inline-block text-lg font-light"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <Suspense fallback={<div className="h-[640px] rounded-3xl border border-line bg-ink-2" />}>
+          <div className="rounded-2xl border border-line p-6">
+            <span className="mono-label block">Based in</span>
+            <p className="mt-2 text-lg font-light">
+              Columbia, MD ·{" "}
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noopener"
+                className="link-underline"
+              >
+                @thryveops
+              </a>
+            </p>
+          </div>
+        </div>
+      </PageHeader>
+
+      <section className="wrap py-20 md:py-28">
+        <Reveal>
+          <Suspense fallback={<div className="h-[1200px]" />}>
             <ContactForm />
           </Suspense>
         </Reveal>

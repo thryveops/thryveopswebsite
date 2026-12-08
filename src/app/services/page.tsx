@@ -1,104 +1,96 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { LivePreview } from "@/components/LivePreview";
-import { SERVICES } from "@/data/site";
+import { StarMark } from "@/components/StarMark";
+import { FinalCta } from "@/components/home/Sections";
+import { PILLARS } from "@/data/site";
+import { servicesFor, type Pillar } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Websites, Google Business Profile management, local SEO, reviews and Meta ads for local businesses.",
+  description:
+    "Websites, web apps, Google profiles, reviews, social media, Meta ads, lead lists, dashboards, workflow automation and AI tools, from one team.",
 };
-
-function GoogleCard() {
-  return (
-    <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl border border-line bg-ink-2 p-6">
-      <div className="w-full max-w-[380px] rounded-2xl bg-[oklch(98%_0.003_250)] p-5 font-[Arial,sans-serif] text-[oklch(22%_0.01_250)] shadow-[0_40px_100px_-30px_oklch(0%_0_0/0.9)]">
-        <div className="mb-4 rounded-full border border-[oklch(90%_0.005_250)] px-3 py-1.5 text-xs text-[oklch(50%_0.01_250)]">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" className="mr-1.5 inline-block align-[-1px]">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          plumber near me
-        </div>
-        <p className="text-lg font-bold">Your Business</p>
-        <p className="mt-0.5 flex items-center gap-1.5 text-sm">
-          <b>5.0</b> <span className="tracking-wider text-[oklch(80%_0.16_85)]">★★★★★</span>
-          <span className="text-xs text-[oklch(50%_0.01_250)]">Google reviews</span>
-        </p>
-        <p className="text-xs text-[oklch(50%_0.01_250)]">Plumber · Columbia, MD · Open now</p>
-        <div className="my-4 flex gap-2 text-xs">
-          <span className="rounded-full bg-[oklch(55%_0.18_255)] px-3 py-1.5 text-white">Call</span>
-          <span className="rounded-full border border-[oklch(88%_0.005_250)] px-3 py-1.5 text-[oklch(50%_0.18_255)]">Directions</span>
-          <span className="rounded-full border border-[oklch(88%_0.005_250)] px-3 py-1.5 text-[oklch(50%_0.18_255)]">Website</span>
-        </div>
-        <p className="rounded-lg bg-[oklch(95%_0.004_250)] p-3 text-xs leading-relaxed">
-          &ldquo;Showed up same day and fixed it fast. Highly recommend.&rdquo;
-        </p>
-      </div>
-      <span className="absolute bottom-4 right-5 text-[0.65rem] text-fog">Example profile, for illustration</span>
-    </div>
-  );
-}
-
-const VISUALS = [
-  <LivePreview key="web" url="https://thryveops-previews.vercel.app/plumbgreat-plumbing" title="Plumbing website concept" />,
-  <GoogleCard key="gbp" />,
-  <div key="ig" className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line">
-    <Image
-      src="/images/ig_profile_screenshot.png"
-      alt="ThryveOps Instagram profile"
-      fill
-      sizes="(min-width: 768px) 50vw, 100vw"
-      className="object-cover object-top"
-    />
-  </div>,
-];
-
-const EXTRAS = [
-  ["Free homepage mockup before you commit", "You approve every page before launch", "Your domain and content, always yours"],
-  ["We audit your profile and fix what is missing", "Tap tags and text requests bring in reviews", "A plain-English report every month"],
-  ["Includes everything in Grow", "Social media only: from $750/mo", "Ads only: from $1,000/mo + ad spend"],
-];
 
 export default function ServicesPage() {
   return (
     <>
       <PageHeader
         eyebrow="Services"
-        title="Get found. Get chosen."
-        accent="Get the call."
-        intro="Three services that work together: a website that converts, a Google presence that ranks, and ads that bring in more. Bundle them in a monthly plan, or start with one."
-      />
-      {SERVICES.map((s, i) => (
-        <section key={s.n} className={`border-b border-line ${i % 2 ? "bg-ink-2" : ""}`}>
-          <div className="wrap grid items-center gap-14 py-24 md:grid-cols-2 md:py-32">
-            <Reveal className={i % 2 ? "md:order-2" : ""}>
-              <p className="eyebrow mb-5">Service {s.n}</p>
-              <h2 className="display text-[clamp(2.4rem,4.8vw,4.2rem)]">{s.title}</h2>
-              <p className="mt-6 max-w-md text-lg text-mist">{s.short}</p>
-              <ul className="mt-8 grid gap-3 text-mist sm:grid-cols-2">
-                {[...s.points, ...EXTRAS[i]].map((p) => (
-                  <li key={p} className="flex gap-3 text-sm">
-                    <span className="text-[var(--accent)]">—</span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-10 flex flex-wrap items-center gap-5">
-                <Link href="/contact" className="btn-primary chrome">
-                  Get my free mockup <span aria-hidden="true">→</span>
-                </Link>
-                <span className="text-sm font-semibold">{s.from}</span>
-              </div>
+        title="Build. Grow."
+        accent="Automate."
+        intro="Twelve services in three groups, run by one team. Start with the one you need now and add the rest when you're ready."
+      >
+        <nav aria-label="Service groups" className="mt-10 flex flex-wrap gap-2">
+          {PILLARS.map((p) => (
+            <a
+              key={p.name}
+              href={`#${p.name.toLowerCase()}`}
+              className="flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-mist transition-colors hover:border-paper hover:text-paper"
+            >
+              <StarMark className="size-3" color={p.tint} />
+              {p.name}
+            </a>
+          ))}
+        </nav>
+      </PageHeader>
+
+      {PILLARS.map((p, i) => (
+        <section
+          key={p.name}
+          id={p.name.toLowerCase()}
+          className={`scroll-mt-20 border-b border-line ${i % 2 ? "bg-ink-2" : ""}`}
+        >
+          <div className="wrap grid gap-12 py-24 md:grid-cols-[0.8fr_1.2fr] md:py-32">
+            <Reveal className="md:sticky md:top-32 md:self-start">
+              <p className="mono-label mb-5 flex items-center gap-2">
+                <StarMark className="size-3" color={p.tint} />
+                {p.n} · {p.name}
+              </p>
+              <h2 className="text-[clamp(2.4rem,4.6vw,4rem)] font-light leading-[1] tracking-[-0.05em]">
+                {p.tagline}
+              </h2>
+              <p className="mt-6 max-w-sm text-mist">{p.short}</p>
             </Reveal>
-            <Reveal delay={0.12} className={i % 2 ? "md:order-1" : ""}>
-              {VISUALS[i]}
-            </Reveal>
+
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {servicesFor(p.name as Pillar).map((s, k) => (
+                <Reveal as="li" key={s.slug} delay={k * 0.06}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink p-7 transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-line-strong"
+                  >
+                    <StarMark
+                      className="pointer-events-none absolute -right-10 -top-10 size-32 opacity-0 transition-[opacity,transform] duration-700 group-hover:rotate-45 group-hover:opacity-15"
+                      color={p.tint}
+                    />
+                    <h3 className="text-2xl font-light tracking-[-0.03em]">
+                      {s.name}
+                    </h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-mist">
+                      {s.summary}
+                    </p>
+                    <div className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-5">
+                      <span className="text-sm font-medium text-paper">
+                        {s.price}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-fog transition-transform duration-300 group-hover:translate-x-1 group-hover:text-paper"
+                      >
+                        →
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </section>
       ))}
+
+      <FinalCta />
     </>
   );
 }
