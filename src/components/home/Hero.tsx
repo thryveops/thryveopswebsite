@@ -129,8 +129,8 @@ export function Hero() {
             transition={{ duration: 0.9, ease: EASE, delay: 0.6 }}
             className="mt-8 max-w-xl text-base leading-relaxed text-mist md:text-lg"
           >
-            Websites, marketing and data tools for local shops and growing
-            companies, built by one team that cares whether they bring in work.
+            Your tech partner for websites, marketing and automation, so you
+            can focus on running the business.
           </motion.p>
 
           <motion.div
