@@ -23,3 +23,4 @@ npm run build   # check it builds before pushing
 - `src/app/`: one folder per page
 - `src/components/`: shared pieces (nav, footer, homepage sections)
 - `public/shots/`: screenshots of client sites, shown on phones instead of live previews
+- `workers/reply/`: Cloudflare Worker powering `https://reply.thryveops.com` (ThryveOps Reply)

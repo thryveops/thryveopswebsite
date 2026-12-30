@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thryveops-reply",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-11",
+  "routes": [
+    {
+      "pattern": "reply.thryveops.com",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://reply.thryveops.com",
+    "APP_NAME": "ThryveOps Reply",
+    "COMPANY_NAME": "ThryveOps LLC",
+    "SUPPORT_EMAIL": "contact@thryveops.com",
+    "IG_API_BASE": "https://graph.instagram.com/v22.0",
+    "IG_ACCOUNT_ID": "me",
+    "IG_HANDLE": "",
+    "RESOURCES_URL": "",
+    "FOLLOW_GATE_ENABLED": "true",
+    "PUBLIC_REPLY_ENABLED": "true"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "APP_KV",
+      "id": "5b3c82907bb3424b8856b1a4df654552"
+    }
+  ]
+}

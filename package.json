@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "reply:dev": "bun --cwd workers/reply run dev",
+    "reply:test": "bun --cwd workers/reply test",
+    "reply:typecheck": "bun --cwd workers/reply run typecheck",
+    "reply:deploy": "bun --cwd workers/reply run deploy"
   },
   "dependencies": {
     "lenis": "^1.3.30",
