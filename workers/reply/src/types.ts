@@ -8,11 +8,14 @@ export interface Env {
   /** Support & privacy contact email */
   SUPPORT_EMAIL?: string;
 
-  /** Instagram API with Instagram Login App ID & Secret */
+  /** Instagram API with Unified Login (Facebook Login for Business + SUAT) */
+  META_APP_ID?: string;
+  META_LOGIN_CONFIG_ID?: string;
+  /** Meta App Secret (Unified Login token exchange & webhook HMAC signature verification) */
+  META_APP_SECRET?: string;
+  /** Legacy Instagram API with Instagram Login App ID & Secret */
   INSTAGRAM_APP_ID?: string;
   INSTAGRAM_APP_SECRET?: string;
-  /** Optional Meta App Secret (Facebook Login / fallback signature check) */
-  META_APP_SECRET?: string;
   /** Meta webhook verify token */
   WEBHOOK_VERIFY_TOKEN: string;
   /** HMAC signing secret for HttpOnly session cookies & OAuth state */

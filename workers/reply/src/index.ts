@@ -13,7 +13,8 @@ import {
   DEFAULT_SUBSCRIBED_FIELDS,
   exchangeInstagramCode,
   getAppOrigin,
-  INSTAGRAM_API_BASE,
+  isOAuthConfigured,
+  isUnifiedLoginConfigured,
   refreshInstagramToken,
   subscribeAccountWebhooks,
   unsubscribeAccountWebhooks,
@@ -490,7 +491,7 @@ export default {
     if (method === 'GET' && pathname === '/auth/instagram/start') {
       const user = await getSessionUser(request, env);
       if (!user) return redirect('/login');
-      if (!env.INSTAGRAM_APP_ID || !env.INSTAGRAM_APP_SECRET) {
+      if (!isOAuthConfigured(env)) {
         return redirect(
           `/app?err=${encodeURIComponent('Instagram OAuth is not configured on this server yet.')}`,
         );
@@ -551,7 +552,7 @@ export default {
           accountType: exchanged.accountType,
           profilePictureUrl: exchanged.profilePictureUrl,
           accessToken: exchanged.accessToken,
-          apiBase: INSTAGRAM_API_BASE,
+          apiBase: exchanged.apiBase,
           tokenExpiresAt: exchanged.tokenExpiresAt,
           webhooksSubscribed: exchanged.webhooksSubscribed,
           webhookSubscribedFields: exchanged.webhookSubscribedFields,
@@ -607,13 +608,24 @@ export default {
       }
 
       if (action === 'disconnect') {
-        await unsubscribeAccountWebhooks(account.igUserId, account.accessToken);
+        await unsubscribeAccountWebhooks(
+          account.igUserId,
+          account.accessToken,
+          fetch,
+          account.apiBase,
+        );
         await deleteIgAccountByAnyId(store, account.igUserId);
         return redirect('/app?msg=disconnected');
       }
 
       if (action === 'resubscribe') {
-        const res = await subscribeAccountWebhooks(account.igUserId, account.accessToken);
+        const res = await subscribeAccountWebhooks(
+          account.igUserId,
+          account.accessToken,
+          fetch,
+          DEFAULT_SUBSCRIBED_FIELDS,
+          account.apiBase,
+        );
         account.webhooksSubscribed = res.ok;
         account.webhookSubscribedFields = res.ok ? [...DEFAULT_SUBSCRIBED_FIELDS] : [];
         account.updatedAt = new Date().toISOString();
@@ -628,6 +640,9 @@ export default {
 
       if (action === 'refresh-token') {
         const encId = encodeURIComponent(account.igUserId);
+        if (account.tokenExpiresAt === 'never' || account.apiBase.includes('graph.facebook.com')) {
+          return redirect(`/app?view=settings&account=${encId}&msg=refreshed`);
+        }
         try {
           const refreshed = await refreshInstagramToken(account.accessToken);
           account.accessToken = refreshed.accessToken;
@@ -744,7 +759,8 @@ export default {
           ok: true,
           service: 'thryveops-reply',
           origin: getAppOrigin(env),
-          oauthConfigured: Boolean(env.INSTAGRAM_APP_ID && env.INSTAGRAM_APP_SECRET),
+          oauthConfigured: isOAuthConfigured(env),
+          oauthMode: isUnifiedLoginConfigured(env) ? 'unified_login' : 'instagram_login',
           ...(env.IG_HANDLE ? { handle: env.IG_HANDLE } : {}),
           followGate: env.FOLLOW_GATE_ENABLED !== 'false',
           keywords: items.map((r) => ({ keyword: r.keyword, slug: r.slug, url: r.url })),

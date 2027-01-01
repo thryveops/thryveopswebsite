@@ -1194,4 +1194,140 @@ describe('ThryveOps Reply multi-tenant app', () => {
     expect(lastLoginStatus).toBe(429);
     expect(Number(lastLoginRetry)).toBeGreaterThan(0);
   });
+
+  test('supports Meta Unified Login OAuth URL, SUAT exchange, and graph.facebook.com/v27.0 webhook routing', async () => {
+    const kv = makeMemoryKV();
+    const env = makeEnv({
+      APP_ORIGIN: 'https://reply.thryveops.com',
+      APP_KV: kv,
+      META_APP_ID: '1751513886309245',
+      META_LOGIN_CONFIG_ID: '1714623353581050',
+      META_APP_SECRET: 'meta-unified-secret',
+      INSTAGRAM_APP_ID: '',
+      INSTAGRAM_APP_SECRET: '',
+      SESSION_SECRET: 'sess-unified',
+      IG_ACCESS_TOKEN: '',
+      RESOURCES_URL: '',
+    });
+
+    const signupRes = await worker.fetch(
+      new Request('https://reply.thryveops.com/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          name: 'Unified Creator',
+          email: 'unified@thryveops.com',
+          password: 'Password123!',
+        }).toString(),
+      }),
+      env,
+      makeCtx(),
+    );
+    const cookie = extractCookie(signupRes.headers.get('Set-Cookie'), 'tr_session');
+
+    const healthRes = await worker.fetch(new Request('https://reply.thryveops.com/health'), env, makeCtx());
+    const health = (await healthRes.json()) as { oauthConfigured: boolean; oauthMode: string };
+    expect(health.oauthConfigured).toBe(true);
+    expect(health.oauthMode).toBe('unified_login');
+
+    const startRes = await worker.fetch(
+      new Request('https://reply.thryveops.com/auth/instagram/start', {
+        headers: { Cookie: cookie },
+      }),
+      env,
+      makeCtx(),
+    );
+    expect(startRes.status).toBe(302);
+    const loc = new URL(startRes.headers.get('Location')!);
+    expect(loc.origin + loc.pathname).toBe('https://www.facebook.com/dialog/oauth');
+    expect(loc.searchParams.get('client_id')).toBe('1751513886309245');
+    expect(loc.searchParams.get('config_id')).toBe('1714623353581050');
+    expect(loc.searchParams.get('redirect_uri')).toBe('https://reply.thryveops.com/auth/instagram/callback');
+    expect(loc.searchParams.get('override_default_response_type')).toBe('true');
+
+    const seenUrls: string[] = [];
+    const mockFetch = (async (input: string | URL | Request) => {
+      const u = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      seenUrls.push(u);
+      if (u.startsWith('https://graph.facebook.com/v27.0/oauth/access_token?')) {
+        return Response.json({ access_token: 'suat-token-never-expires' });
+      }
+      if (u.includes('/me/assigned_instagram_accounts')) {
+        return Response.json({
+          data: [{ id: '178414888777666', username: 'thryveops' }],
+        });
+      }
+      if (u.includes('/178414888777666/subscribed_apps')) {
+        return Response.json({ success: true });
+      }
+      return Response.json({ error: 'unexpected' }, { status: 400 });
+    }) as typeof fetch;
+
+    const exchanged = await exchangeInstagramCode(env, 'AQUnifiedCode#_', mockFetch);
+    expect(exchanged.igUserId).toBe('178414888777666');
+    expect(exchanged.username).toBe('thryveops');
+    expect(exchanged.apiBase).toBe('https://graph.facebook.com/v27.0');
+    expect(exchanged.tokenExpiresAt).toBe('never');
+    expect(exchanged.webhooksSubscribed).toBe(true);
+    expect(seenUrls.some((u) => u.includes('/178414888777666/subscribed_apps'))).toBe(true);
+
+    // Webhook routing uses /{igUserId}/messages on graph.facebook.com
+    await saveIgAccount(kv, {
+      igUserId: '178414888777666',
+      ownerUserId: 'usr-u1',
+      username: 'thryveops',
+      accessToken: 'suat-token-never-expires',
+      apiBase: 'https://graph.facebook.com/v27.0',
+      tokenExpiresAt: 'never',
+      webhooksSubscribed: true,
+      webhookSubscribedFields: ['comments', 'messages', 'messaging_postbacks'],
+      rules: [
+        {
+          id: 'rule_u1',
+          slug: 'ops',
+          keyword: 'OPS',
+          title: 'Ops Guide',
+          url: 'https://thryveops.com/guides/ops',
+          followGate: false,
+          publicReply: false,
+          enabled: true,
+          createdAt: '2027-01-01T00:00:00.000Z',
+        },
+      ],
+      connectedAt: '2027-01-01T00:00:00.000Z',
+      updatedAt: '2027-01-01T00:00:00.000Z',
+    });
+
+    const sentUrls: string[] = [];
+    const whFetch = (async (input: string | URL | Request) => {
+      sentUrls.push(typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url);
+      return Response.json({ message_id: 'mid-u1' });
+    }) as typeof fetch;
+
+    const whRes = await processWebhookPayload(
+      {
+        object: 'instagram',
+        entry: [
+          {
+            id: '178414888777666',
+            changes: [
+              {
+                field: 'comments',
+                value: {
+                  id: 'c-u1',
+                  text: 'OPS please',
+                  from: { id: 'viewer-u1', username: 'viewer1' },
+                  media: { id: 'reel-u1' },
+                },
+              },
+            ],
+          },
+        ],
+      },
+      env,
+      whFetch,
+    );
+    expect(whRes.handledComments).toBe(1);
+    expect(sentUrls[0]).toBe('https://graph.facebook.com/v27.0/178414888777666/messages');
+  });
 });

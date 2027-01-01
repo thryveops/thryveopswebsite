@@ -465,12 +465,14 @@ async function resolveEntryConfig(
         }
       }
 
+      const apiBase = account.apiBase || INSTAGRAM_API_BASE;
+      const isGraphFb = apiBase.includes('graph.facebook.com');
       return {
         cfg: {
           igUserId: account.igUserId,
           handle: account.username,
-          apiBase: account.apiBase || INSTAGRAM_API_BASE,
-          accountId: 'me',
+          apiBase,
+          accountId: isGraphFb ? account.igUserId : 'me',
           accessToken: account.accessToken,
           dedupPrefix: `comment:${account.igUserId}:`,
           logEnabled: true,
