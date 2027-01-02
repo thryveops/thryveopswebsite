@@ -3,6 +3,9 @@
   "name": "thryveops-reply",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-11",
+  "observability": {
+    "enabled": true
+  },
   "routes": [
     {
       "pattern": "reply.thryveops.com",

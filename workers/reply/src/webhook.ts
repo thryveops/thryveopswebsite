@@ -515,9 +515,24 @@ export async function processWebhookPayload(
   const store = getStore(env);
   let handledComments = 0;
   let handledUnlocks = 0;
+  const diagEntries: Array<Record<string, unknown>> = [];
 
   for (const entry of payload.entry) {
     const resolved = await resolveEntryConfig(entry.id, env, fetchImpl);
+    diagEntries.push({
+      id: entry.id ?? null,
+      resolved: Boolean(resolved),
+      changesFields: (entry.changes ?? []).map((c) => c.field ?? null),
+      messaging: (entry.messaging ?? []).map((m) => ({
+        hasPostback: Boolean(m.postback),
+        postbackPayload: m.postback?.payload ?? null,
+        hasMessage: Boolean(m.message),
+        hasQuickReply: Boolean(m.message?.quick_reply),
+        isEcho: Boolean(m.message?.is_echo),
+        isDeleted: Boolean(m.message?.is_deleted),
+        senderMatchesEntry: Boolean(entry.id && m.sender?.id === entry.id),
+      })),
+    });
     if (!resolved) continue;
     const { cfg, rules } = resolved;
 
@@ -624,6 +639,17 @@ export async function processWebhookPayload(
       }
       handledUnlocks++;
     }
+  }
+
+  if (diagEntries.length > 0) {
+    const diag = {
+      ts: new Date().toISOString(),
+      object: payload.object ?? null,
+      handledComments,
+      handledUnlocks,
+      entries: diagEntries,
+    };
+    console.log('[thryveops-reply] webhook_diag', JSON.stringify(diag));
   }
 
   return { handledComments, handledUnlocks };
