@@ -78,7 +78,7 @@ export async function subscribeAccountWebhooks(
   fetchImpl: typeof fetch = fetch,
   fields: readonly string[] = DEFAULT_SUBSCRIBED_FIELDS,
   apiBase: string = INSTAGRAM_API_BASE,
-): Promise<{ ok: boolean; detail?: string }> {
+): Promise<{ ok: boolean; detail?: string; subscribedFields?: string[] }> {
   const base = apiBase.replace(/\/$/, '');
   const params = new URLSearchParams({
     subscribed_fields: fields.join(','),
@@ -92,7 +92,47 @@ export async function subscribeAccountWebhooks(
       },
     },
   );
-  if (res.ok) return { ok: true };
+  if (res.ok) {
+    let subscribedFields: string[] | undefined;
+    try {
+      const getRes = await fetchImpl(
+        `${base}/${encodeURIComponent(igUserId)}/subscribed_apps`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        },
+      );
+      if (getRes.ok) {
+        const data = (await getRes.json()) as {
+          data?: Array<{ id?: string; name?: string; subscribed_fields?: string[] }>;
+        };
+        if (Array.isArray(data.data)) {
+          const sanitized = data.data.map((a) => ({
+            id: a.id,
+            name: a.name,
+            subscribed_fields: a.subscribed_fields,
+          }));
+          console.log('[thryveops-reply] subscribed_apps', JSON.stringify(sanitized));
+          const match =
+            data.data.find((a) => a.name?.toLowerCase().includes('thryveops')) ??
+            (data.data.length === 1 ? data.data[0] : undefined);
+          if (Array.isArray(match?.subscribed_fields)) {
+            subscribedFields = match.subscribed_fields;
+          }
+        } else {
+          console.log('[thryveops-reply] subscribed_apps_raw', JSON.stringify(data));
+        }
+      } else {
+        const errBody = await getRes.text().catch(() => '');
+        console.log(`[thryveops-reply] subscribed_apps GET failed (${getRes.status}): ${errBody.slice(0, 300)}`);
+      }
+    } catch (err) {
+      console.log('[thryveops-reply] subscribed_apps GET error:', err instanceof Error ? err.message : String(err));
+    }
+    return { ok: true, subscribedFields };
+  }
   let detail = '';
   try {
     detail = await res.text();

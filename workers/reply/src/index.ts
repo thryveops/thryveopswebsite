@@ -627,7 +627,11 @@ export default {
           account.apiBase,
         );
         account.webhooksSubscribed = res.ok;
-        account.webhookSubscribedFields = res.ok ? [...DEFAULT_SUBSCRIBED_FIELDS] : [];
+        account.webhookSubscribedFields = res.ok
+          ? res.subscribedFields?.length
+            ? res.subscribedFields
+            : [...DEFAULT_SUBSCRIBED_FIELDS]
+          : [];
         account.updatedAt = new Date().toISOString();
         await saveIgAccount(store, account, tokenSecret);
         const encId = encodeURIComponent(account.igUserId);
