@@ -1329,5 +1329,16 @@ describe('ThryveOps Reply multi-tenant app', () => {
     );
     expect(whRes.handledComments).toBe(1);
     expect(sentUrls[0]).toBe('https://graph.facebook.com/v27.0/178414888777666/messages');
+
+    // Unified Login dashboard hides unconfigured OAuth warning and centers empty onboarding state
+    const dashRes = await worker.fetch(
+      new Request('https://reply.thryveops.com/app', { headers: { Cookie: cookie } }),
+      env,
+      makeCtx(),
+    );
+    const dashHtml = await dashRes.text();
+    expect(dashRes.status).toBe(200);
+    expect(dashHtml).toContain('canvas-inner-empty');
+    expect(dashHtml).not.toContain('not configured on this environment yet');
   });
 });

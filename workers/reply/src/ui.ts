@@ -1,4 +1,4 @@
-import { getAppOrigin, INSTAGRAM_SCOPES } from './instagram';
+import { getAppOrigin, INSTAGRAM_SCOPES, isOAuthConfigured } from './instagram';
 import type {
   ActivityLogEntry,
   ConnectedIgAccount,
@@ -221,12 +221,34 @@ const BASE_CSS = `
 
   /* Flash banner */
   .flash {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 11px 14px;
     border-radius: 9px;
     font-size: 13.5px;
     border: 1px solid;
     margin-bottom: 20px;
+    transition: opacity 0.22s ease, transform 0.22s ease;
   }
+  .flash-dismissing { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+  .flash-close {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .flash-close:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
   .flash-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
   .flash-err { background: var(--err-bg); color: var(--err); border-color: var(--err-line); }
 
@@ -662,8 +684,26 @@ const BASE_CSS = `
   .canvas {
     padding: 36px 44px 64px;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
-  .canvas-inner { max-width: 1020px; }
+  .canvas-inner {
+    width: 100%;
+    max-width: 1020px;
+    margin-inline: auto;
+  }
+  .canvas-inner-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 120px);
+  }
+  .canvas-inner-empty .flash {
+    width: 100%;
+    max-width: 520px;
+  }
   .view-header {
     display: flex;
     align-items: center;
@@ -836,11 +876,14 @@ const BASE_CSS = `
 
   /* Empty states */
   .empty-state {
-    padding: 72px 24px;
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 24px;
     text-align: center;
+    margin-inline: auto;
   }
-  .empty-state h2 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
-  .empty-state p { color: var(--fog); font-size: 14.5px; max-width: 46ch; margin: 0 auto 22px; line-height: 1.55; }
+  .empty-state h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; margin-bottom: 10px; }
+  .empty-state p { color: var(--fog); font-size: 14.5px; max-width: 44ch; margin: 0 auto 24px; line-height: 1.55; }
   .empty-row { text-align: center !important; padding: 48px 16px !important; color: var(--fog); }
 
   /* Forms & Dialogs */
@@ -1011,6 +1054,12 @@ const BASE_CSS = `
 const WORKSPACE_SCRIPT = `<script>
 (function(){
   document.addEventListener('click',function(e){
+    var dismissFlash=e.target.closest('[data-dismiss-flash]');
+    if(dismissFlash){
+      var f=dismissFlash.closest('.flash');
+      if(f){f.classList.add('flash-dismissing');setTimeout(function(){f.remove();},220);}
+      return;
+    }
     var openBtn=e.target.closest('[data-open-dialog]');
     if(openBtn){
       var d=document.getElementById(openBtn.getAttribute('data-open-dialog'));
@@ -1036,6 +1085,21 @@ const WORKSPACE_SCRIPT = `<script>
       document.querySelectorAll('details.row-menu[open]').forEach(function(m){m.removeAttribute('open');});
     }
   });
+  document.querySelectorAll('.flash-ok[data-auto-dismiss]').forEach(function(f){
+    setTimeout(function(){
+      if(!f.isConnected){return;}
+      f.classList.add('flash-dismissing');
+      setTimeout(function(){if(f.isConnected){f.remove();}},220);
+    },4500);
+  });
+  if(window.history&&typeof window.history.replaceState==='function'){
+    var u=new URL(window.location.href);
+    var changed=false;
+    if(u.searchParams.has('msg')){u.searchParams.delete('msg');changed=true;}
+    if(u.searchParams.has('err')){u.searchParams.delete('err');changed=true;}
+    if(u.hash==='#_=_'){u.hash='';changed=true;}
+    if(changed){window.history.replaceState(null,'',u.pathname+u.search+u.hash);}
+  }
 })();
 </script>`;
 
@@ -1625,13 +1689,13 @@ export function renderDashboardPage(
   const activeAccount =
     accounts.find((a) => a.igUserId === options.selectedAccountId) ?? accounts[0] ?? null;
 
-  const oauthConfigured = Boolean(env.INSTAGRAM_APP_ID && env.INSTAGRAM_APP_SECRET);
+  const oauthConfigured = isOAuthConfigured(env);
   const flashHtml = flash
-    ? `<div class="flash ${flash.kind === 'ok' ? 'flash-ok' : 'flash-err'}" role="${flash.kind === 'err' ? 'alert' : 'status'}">${escapeHtml(flash.text)}</div>`
+    ? `<div class="flash ${flash.kind === 'ok' ? 'flash-ok' : 'flash-err'}" role="${flash.kind === 'err' ? 'alert' : 'status'}"${flash.kind === 'ok' ? ' data-auto-dismiss="1"' : ''}><span>${escapeHtml(flash.text)}</span><button class="flash-close" type="button" data-dismiss-flash="1" aria-label="Dismiss notification">${ICON_CLOSE}</button></div>`
     : '';
   const oauthNotice = oauthConfigured
     ? ''
-    : `<div class="flash flash-err" role="alert">Instagram OAuth credentials (<code>INSTAGRAM_APP_ID</code> and <code>INSTAGRAM_APP_SECRET</code>) are not configured on this environment yet.</div>`;
+    : `<div class="flash flash-err" role="alert">Instagram OAuth credentials are not configured on this environment yet.</div>`;
 
   const accountItemsHtml = accounts
     .map((acc) => {
@@ -1726,7 +1790,7 @@ ${renderHead(env, activeView === 'logs' ? 'Deliveries' : activeView === 'setting
     </div>
 
     <main class="canvas">
-      <div class="canvas-inner">
+      <div class="canvas-inner${!activeAccount ? ' canvas-inner-empty' : ''}">
         ${flashHtml}
         ${oauthNotice}
         ${mainContent}
